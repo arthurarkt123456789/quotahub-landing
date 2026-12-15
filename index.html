@@ -141,6 +141,26 @@
     .f-input:focus { outline: none; border-color: #33566E; }
     .f-input::placeholder { color: #444850; }
     .f-input.err { border-color: #c9706a; }
+    /* Nav dropdowns (Sales / Marketing) */
+    .dd { position: relative; }
+    .dd-btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; cursor: pointer; padding: 8px 0; }
+    .dd-btn svg { transition: transform .2s; }
+    .dd-panel {
+      position: absolute; top: 100%; left: -20px; min-width: 270px; padding: 14px 8px 8px;
+      background: #16181C; border: 1px solid #262A2F; border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+      opacity: 0; visibility: hidden; transform: translateY(6px);
+      transition: opacity .18s, transform .18s, visibility .18s;
+    }
+    .dd:hover .dd-panel, .dd:focus-within .dd-panel, .dd.open .dd-panel { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dd:hover .dd-btn svg, .dd.open .dd-btn svg { transform: rotate(180deg); }
+    .dd-cap { display: block; padding: 0 12px 10px; font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; color: #33566E; border-bottom: 1px solid #262A2F; margin-bottom: 6px; }
+    .dd-panel a { display: block; padding: 9px 12px; border-radius: 6px; font-size: .85rem; color: #F2EFE9; transition: background .15s, color .15s; }
+    .dd-panel a:hover, .dd-panel a:focus-visible { background: #1E2126; color: #9EA0A0; outline: none; }
+    .mob-cap { padding: 14px 0 4px; font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; color: #33566E; }
+    [id^="svc-"] { scroll-margin-top: 110px; }
+    #mob-menu { max-height: calc(100vh - 64px); overflow-y: auto; }
+    .svc-card.svc-key { border-color: rgba(51,86,110,.7); }
   </style>
 </head>
 <body>
@@ -152,7 +172,27 @@
       <img src="logo.png" alt="Quota Hub" class="h-16 w-auto" loading="eager">
     </a>
     <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
-      <a href="#services" class="text-sm font-medium text-d-muted hover:text-accent transition-colors">Services</a>
+      <div class="dd" data-dd="sales">
+        <button type="button" class="dd-btn text-sm font-medium text-d-muted hover:text-accent transition-colors" aria-haspopup="true" aria-expanded="false">Sales <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dd-panel" role="menu">
+          <span class="dd-cap">Led by Giordano Ronchetti</span>
+          <a href="#svc-process">Sales Process &amp; CRM Setup</a>
+          <a href="#svc-training">Sales Training &amp; Coaching</a>
+          <a href="#svc-teams">Tailor-Made Sales Teams</a>
+          <a href="#svc-kit">Startup Sales Kit</a>
+          <a href="#svc-consulting">Sales Consulting</a>
+          <a href="#svc-crm">CRM &amp; Script</a>
+        </div>
+      </div>
+      <div class="dd" data-dd="marketing">
+        <button type="button" class="dd-btn text-sm font-medium text-d-muted hover:text-accent transition-colors" aria-haspopup="true" aria-expanded="false">Marketing <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dd-panel" role="menu">
+          <span class="dd-cap">Led by Arthur Barret</span>
+          <a href="#svc-cmo">Fractional CMO</a>
+          <a href="#svc-strategy">Brand &amp; Marketing Strategy</a>
+          <a href="#svc-activation">Content &amp; Activation</a>
+        </div>
+      </div>
       <a href="#story"    class="text-sm font-medium text-d-muted hover:text-accent transition-colors">Our Story</a>
       <a href="#approach" class="text-sm font-medium text-d-muted hover:text-accent transition-colors">Approach</a>
       <a href="#results"  class="text-sm font-medium text-d-muted hover:text-accent transition-colors">Results</a>
@@ -182,7 +222,18 @@
   </div>
   <div id="mob-menu" class="hidden md:hidden" style="background:#16181C;border-top:1px solid #262A2F;">
     <nav class="flex flex-col px-6 py-5 gap-0" aria-label="Mobile">
-      <a href="#services" onclick="closeMenu()" class="py-3 text-sm text-d-muted border-b border-d-border hover:text-accent transition-colors">Services</a>
+      <div class="mob-cap">Sales</div>
+      <a href="#svc-process" onclick="closeMenu()" class="py-2.5 pl-3 text-sm text-d-muted hover:text-accent transition-colors">Sales Process &amp; CRM Setup</a>
+      <a href="#svc-training" onclick="closeMenu()" class="py-2.5 pl-3 text-sm text-d-muted hover:text-accent transition-colors">Sales Training &amp; Coaching</a>
+      <a href="#svc-teams" onclick="closeMenu()" class="py-2.5 pl-3 text-sm text-d-muted hover:text-accent transition-colors">Tailor-Made Sales Teams</a>
+      <a href="#svc-kit" onclick="closeMenu()" class="py-2.5 pl-3 text-sm text-d-muted hover:text-accent transition-colors">Startup Sales Kit</a>
+      <a href="#svc-consulting" onclick="closeMenu()" class="py-2.5 pl-3 text-sm text-d-muted hover:text-accent transition-colors">Sales Consulting</a>
+      <a href="#svc-crm" onclick="closeMenu()" class="py-2.5 pl-3 text-sm text-d-muted hover:text-accent transition-colors">CRM &amp; Script</a>
+      <div class="mob-cap">Marketing</div>
+      <a href="#svc-cmo" onclick="closeMenu()" class="py-2.5 pl-3 text-sm text-d-muted hover:text-accent transition-colors">Fractional CMO</a>
+      <a href="#svc-strategy" onclick="closeMenu()" class="py-2.5 pl-3 text-sm text-d-muted hover:text-accent transition-colors">Brand &amp; Marketing Strategy</a>
+      <a href="#svc-activation" onclick="closeMenu()" class="py-2.5 pl-3 text-sm text-d-muted hover:text-accent transition-colors">Content &amp; Activation</a>
+      <div class="border-b border-d-border mt-2"></div>
       <a href="#story"    onclick="closeMenu()" class="py-3 text-sm text-d-muted border-b border-d-border hover:text-accent transition-colors">Our Story</a>
       <a href="#approach" onclick="closeMenu()" class="py-3 text-sm text-d-muted border-b border-d-border hover:text-accent transition-colors">Approach</a>
       <a href="#results"  onclick="closeMenu()" class="py-3 text-sm text-d-muted border-b border-d-border hover:text-accent transition-colors">Results</a>
@@ -222,7 +273,7 @@
   <div class="relative z-10 max-w-5xl mx-auto px-6 lg:px-10 text-center pt-28 pb-20">
     <div class="reveal flex items-center justify-center gap-3 mb-8">
       <span class="a-line"></span>
-      <span class="text-xs font-medium tracking-widest uppercase" style="color:#33566E;">Sales Consulting · For those who want to grow</span>
+      <span class="text-xs font-medium tracking-widest uppercase" style="color:#33566E;">Sales &amp; Marketing Consulting · For those who want to grow</span>
       <span class="a-line"></span>
     </div>
     <h1 class="reveal d1 font-serif text-[2.6rem] sm:text-6xl lg:text-7xl font-semibold mb-7"
@@ -232,8 +283,8 @@
       the goal.
     </h1>
     <p class="reveal d2 text-base sm:text-lg max-w-lg mx-auto mb-10" style="color:#9EA0A0;line-height:1.75;">
-      We help startups and SMEs build structured, empathy-driven sales functions:
-      process, people, and tooling. ROI in weeks, not months.
+      We help startups and SMEs build structured sales and marketing functions:
+      process, people, brand and tooling. ROI in weeks, not months.
     </p>
     <div class="reveal d3 flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
       <a href="#contact" class="btn-bone px-8 py-4 rounded text-sm w-full sm:w-auto">Book a call &rarr;</a>
@@ -299,12 +350,17 @@
     <div class="mb-16 lg:mb-20 max-w-2xl">
       <span class="s-num block mb-4 reveal">What we do</span>
       <h2 class="reveal d1 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold" style="color:#F2EFE9;line-height:1.13;">
-        Three levers.<br>One sales machine.
+        Sales and marketing.<br>One growth engine.
       </h2>
     </div>
 
+    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-6 reveal" id="sales">
+      <h3 class="font-serif text-2xl font-semibold" style="color:#F2EFE9;">Sales</h3>
+      <span class="text-xs tracking-widest uppercase" style="color:#33566E;">Led by Giordano Ronchetti</span>
+    </div>
+
     <div class="grid md:grid-cols-3 gap-5 mb-8">
-      <div class="svc-card rounded-xl p-8 lg:p-10 reveal" style="background:#16181C;">
+      <div id="svc-process" class="svc-card rounded-xl p-8 lg:p-10 reveal" style="background:#16181C;">
         <span class="s-num block mb-6">01</span>
         <h3 class="font-serif text-xl lg:text-2xl font-semibold mb-4" style="color:#F2EFE9;">Sales Process &amp; CRM Setup</h3>
         <p class="text-sm mb-8" style="color:#9EA0A0;line-height:1.85;">
@@ -313,7 +369,7 @@
         </p>
         <a href="#contact" class="text-sm font-medium hover:underline" style="color:#33566E;">Start here &rarr;</a>
       </div>
-      <div class="svc-card rounded-xl p-8 lg:p-10 reveal d1" style="background:#16181C;">
+      <div id="svc-training" class="svc-card rounded-xl p-8 lg:p-10 reveal d1" style="background:#16181C;">
         <span class="s-num block mb-6">02</span>
         <h3 class="font-serif text-xl lg:text-2xl font-semibold mb-4" style="color:#F2EFE9;">Sales Training &amp; Coaching</h3>
         <p class="text-sm mb-8" style="color:#9EA0A0;line-height:1.85;">
@@ -322,7 +378,7 @@
         </p>
         <a href="#contact" class="text-sm font-medium hover:underline" style="color:#33566E;">Level up your team &rarr;</a>
       </div>
-      <div class="svc-card rounded-xl p-8 lg:p-10 reveal d2" style="background:#16181C;">
+      <div id="svc-teams" class="svc-card rounded-xl p-8 lg:p-10 reveal d2" style="background:#16181C;">
         <span class="s-num block mb-6">03</span>
         <h3 class="font-serif text-xl lg:text-2xl font-semibold mb-4" style="color:#F2EFE9;">Tailor-Made Sales Teams</h3>
         <p class="text-sm mb-8" style="color:#9EA0A0;line-height:1.85;">
@@ -335,21 +391,21 @@
 
     <div class="reveal rounded-lg overflow-hidden" style="border:1px solid #262A2F;background:#1E2126;">
       <div class="flex flex-col sm:flex-row">
-        <div class="svc-addon flex-1 flex items-center gap-4 px-6 py-5">
+        <div id="svc-kit" class="svc-addon flex-1 flex items-center gap-4 px-6 py-5">
           <span class="text-lg font-light" style="color:#33566E;">&plus;</span>
           <div>
             <p class="text-sm font-medium" style="color:#F2EFE9;">Startup Sales Kit</p>
             <p class="text-xs mt-0.5" style="color:#9EA0A0;">Everything you need to close your first 10 clients.</p>
           </div>
         </div>
-        <div class="svc-addon flex-1 flex items-center gap-4 px-6 py-5">
+        <div id="svc-consulting" class="svc-addon flex-1 flex items-center gap-4 px-6 py-5">
           <span class="text-lg font-light" style="color:#33566E;">&plus;</span>
           <div>
             <p class="text-sm font-medium" style="color:#F2EFE9;">Sales Consulting</p>
             <p class="text-xs mt-0.5" style="color:#9EA0A0;">Strategic diagnosis and roadmap for your revenue function.</p>
           </div>
         </div>
-        <div class="svc-addon flex-1 flex items-center gap-4 px-6 py-5">
+        <div id="svc-crm" class="svc-addon flex-1 flex items-center gap-4 px-6 py-5">
           <span class="text-lg font-light" style="color:#33566E;">&plus;</span>
           <div>
             <p class="text-sm font-medium" style="color:#F2EFE9;">CRM &amp; Script</p>
@@ -357,6 +413,42 @@
           </div>
         </div>
       </div>
+    </div>
+
+    
+    <div id="marketing" class="mt-20 lg:mt-24 pt-16 lg:pt-20" style="border-top:1px solid #262A2F;">
+    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-6 reveal">
+      <h3 class="font-serif text-2xl font-semibold" style="color:#F2EFE9;">Marketing</h3>
+      <span class="text-xs tracking-widest uppercase" style="color:#33566E;">Led by Arthur Barret</span>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5 mb-6">
+      <div id="svc-cmo" class="svc-card svc-key rounded-xl p-8 lg:p-10 reveal" style="background:#16181C;">
+        <span class="s-num block mb-6">01</span>
+        <h3 class="font-serif text-xl lg:text-2xl font-semibold mb-4" style="color:#F2EFE9;">Fractional CMO</h3>
+        <p class="text-sm mb-8" style="color:#9EA0A0;line-height:1.85;">
+          Your marketing director, without a full-time hire. A monthly steering session, clear decisions on every action, and one person coordinating your freelancers, agencies and interns.
+        </p>
+        <a href="#contact" class="text-sm font-medium hover:underline" style="color:#33566E;">Take back control &rarr;</a>
+      </div>
+      <div id="svc-strategy" class="svc-card rounded-xl p-8 lg:p-10 reveal d1" style="background:#16181C;">
+        <span class="s-num block mb-6">02</span>
+        <h3 class="font-serif text-xl lg:text-2xl font-semibold mb-4" style="color:#F2EFE9;">Brand &amp; Marketing Strategy</h3>
+        <p class="text-sm mb-8" style="color:#9EA0A0;line-height:1.85;">
+          A strategic one-off for a launch, a repositioning or a brand that no longer fits. You leave with a diagnosis, a positioning, key messages, priorities and communication angles.
+        </p>
+        <a href="#contact" class="text-sm font-medium hover:underline" style="color:#33566E;">Take stock &rarr;</a>
+      </div>
+      <div id="svc-activation" class="svc-card rounded-xl p-8 lg:p-10 reveal d2" style="background:#16181C;">
+        <span class="s-num block mb-6">03</span>
+        <h3 class="font-serif text-xl lg:text-2xl font-semibold mb-4" style="color:#F2EFE9;">Content &amp; Activation</h3>
+        <p class="text-sm mb-8" style="color:#9EA0A0;line-height:1.85;">
+          Social media, video, visual identity, websites, events and campaigns. Produced by a team we manage, always built on a defined strategic framework. One contact, one schedule.
+        </p>
+        <a href="#contact" class="text-sm font-medium hover:underline" style="color:#33566E;">Take action &rarr;</a>
+      </div>
+    </div>
+    <p class="reveal text-xs" style="color:#9EA0A0;line-height:1.75;">Marketing services delivered with <a href="https://www.arkt-conseil.com" target="_blank" rel="noopener" class="hover:underline" style="color:#F2EFE9;">ARKT</a>, brand strategy and creative direction agency, Marseille / Paris.</p>
     </div>
 
     <div class="mt-12 text-center reveal">
@@ -414,19 +506,17 @@
 <section style="background:#F4F1EA;border-bottom:1px solid #E2DDD3;">
   <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-24">
 
-    <!-- Founder -->
-    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-20 lg:mb-28" style="border-top:1px solid #E2DDD3;padding-top:4rem;">
-      <div class="reveal">
-        <img src="founder.png"
-             alt="Founder, Quota Hub"
-             class="w-full rounded-lg object-cover object-top"
-             style="max-height:520px;">
-      </div>
-      <div>
-        <span class="s-num block mb-5 reveal">Founder</span>
-        <h2 class="reveal d1 font-serif text-3xl sm:text-4xl font-semibold mb-1" style="color:#17191C;">Giordano Ronchetti</h2>
-        <p class="reveal d1 text-sm font-medium mb-8" style="color:#33566E;letter-spacing:.06em;text-transform:uppercase;">Founder &amp; CEO</p>
-        <div class="reveal d2 space-y-4 mb-10">
+    <!-- Team -->
+    <div class="mb-20 lg:mb-28" style="border-top:1px solid #E2DDD3;padding-top:4rem;">
+      <span class="s-num block mb-10 reveal">The team</span>
+      <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <div>
+          <div class="reveal mb-8">
+            <img src="founder.png" alt="Founder, Quota Hub" class="w-full rounded-lg object-cover object-top" style="aspect-ratio:1/1;">
+          </div>
+          <h2 class="reveal d1 font-serif text-3xl sm:text-4xl font-semibold mb-1" style="color:#17191C;">Giordano Ronchetti</h2>
+          <p class="reveal d1 text-sm font-medium mb-6" style="color:#33566E;letter-spacing:.06em;text-transform:uppercase;">Founder &amp; CEO · Sales</p>
+          <div class="reveal d2 space-y-4 mb-8">
           <p class="text-sm" style="color:#63656B;line-height:1.9;">
             Giordano Ronchetti brings over a decade of sales leadership experience across Europe, having built and
             scaled commercial teams in industries ranging from SaaS to hospitality and professional services. His
@@ -438,12 +528,28 @@
             to offer companies a different kind of commercial partner. One that brings structured process, deep
             market knowledge, and the patience to build relationships that actually last.
           </p>
-        </div>
-        <div class="reveal d3 pl-6" style="border-left:2px solid #33566E;">
-          <blockquote class="font-serif text-lg italic" style="color:#17191C;line-height:1.65;">
+          </div>
+          <div class="reveal d3 pl-6" style="border-left:2px solid #33566E;">
+            <blockquote class="font-serif text-lg italic" style="color:#17191C;line-height:1.65;">
             "The best salespeople I have ever worked with did not chase targets. They built trust.
             Everything we do at Quota Hub starts from that."
           </blockquote>
+          </div>
+        </div>
+        <div>
+          <div class="reveal d1 mb-8">
+            <img src="arthur-barret.jpg" alt="Arthur Barret, Fractional CMO, Quota Hub" class="w-full rounded-lg object-cover object-top" style="aspect-ratio:1/1;" loading="lazy">
+          </div>
+          <h2 class="reveal d1 font-serif text-3xl sm:text-4xl font-semibold mb-1" style="color:#17191C;">Arthur Barret</h2>
+          <p class="reveal d1 text-sm font-medium mb-6" style="color:#33566E;letter-spacing:.06em;text-transform:uppercase;">Fractional CMO · Founder of ARKT</p>
+          <div class="reveal d2 space-y-4">
+          <p class="text-sm" style="color:#63656B;line-height:1.9;">
+            Arthur Barret has spent over ten years leading marketing and commercial teams, including at Vestiaire Collective and Selency, where he built the Pro division into a growth driver for the brand.
+          </p>
+          <p class="text-sm" style="color:#63656B;line-height:1.9;">
+            He founded ARKT, a brand strategy and creative direction agency based in Marseille and Paris, and co-founded La Meulerie, a premium cheese concept. At Quota Hub, he leads the marketing offer.
+          </p>
+          </div>
         </div>
       </div>
     </div>
@@ -483,6 +589,18 @@
         <div class="reveal rounded-lg px-6 py-5" style="background:#FFFFFF;border:1px solid #E2DDD3;">
           <span class="s-num block mb-3">06</span>
           <p class="font-serif text-lg font-semibold" style="color:#17191C;">Ongoing Commercial Advisory</p>
+        </div>
+        <div class="reveal rounded-lg px-6 py-5" style="background:#FFFFFF;border:1px solid #E2DDD3;">
+          <span class="s-num block mb-3">07</span>
+          <p class="font-serif text-lg font-semibold" style="color:#17191C;">Brand Positioning</p>
+        </div>
+        <div class="reveal d1 rounded-lg px-6 py-5" style="background:#FFFFFF;border:1px solid #E2DDD3;">
+          <span class="s-num block mb-3">08</span>
+          <p class="font-serif text-lg font-semibold" style="color:#17191C;">Outsourced Marketing Direction</p>
+        </div>
+        <div class="reveal d2 rounded-lg px-6 py-5" style="background:#FFFFFF;border:1px solid #E2DDD3;">
+          <span class="s-num block mb-3">09</span>
+          <p class="font-serif text-lg font-semibold" style="color:#17191C;">Content &amp; Campaigns</p>
         </div>
       </div>
     </div>
@@ -1048,7 +1166,7 @@
 
           <div>
             <label for="f-message" class="block text-xs font-medium mb-2 tracking-wide" style="color:#9EA0A0;">
-              What's your biggest sales challenge?
+              What's your biggest sales or marketing challenge?
             </label>
             <textarea id="f-message" name="message" rows="4"
                       placeholder="Tell us briefly where you're at…"
@@ -1149,6 +1267,19 @@
       hdr.style.cssText = 'background:transparent;';
     }
   }, { passive: true });
+
+  /* Nav dropdowns: click toggle for touch and keyboard */
+  document.querySelectorAll('.dd').forEach(dd => {
+    const b = dd.querySelector('.dd-btn');
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = !dd.classList.contains('open');
+      document.querySelectorAll('.dd.open').forEach(o => { o.classList.remove('open'); o.querySelector('.dd-btn').setAttribute('aria-expanded','false'); });
+      if (open) { dd.classList.add('open'); b.setAttribute('aria-expanded','true'); }
+    });
+    dd.querySelectorAll('.dd-panel a').forEach(a => a.addEventListener('click', () => { dd.classList.remove('open'); b.setAttribute('aria-expanded','false'); b.blur(); a.blur(); }));
+  });
+  document.addEventListener('click', () => document.querySelectorAll('.dd.open').forEach(o => { o.classList.remove('open'); o.querySelector('.dd-btn').setAttribute('aria-expanded','false'); }));
 
   /* Mobile menu */
   const ham    = document.getElementById('ham');
