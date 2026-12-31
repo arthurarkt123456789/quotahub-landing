@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formazione vendite per il tuo team | Quota Hub</title>
+  <meta name="description" content="Formazione vendite e coaching per i team commerciali di startup e PMI. Valutazione delle competenze, pratica sui casi reali, affiancamento. Prima call gratuita.">
+  <link rel="canonical" href="https://quotahub.it/lp/formazione-vendite.html">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>if (location.protocol === 'http:' && location.hostname === 'quotahub.it') location.replace('https:' + location.href.slice(5));</script>
+  <script src="/tracking.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#16181C; --card:#1E2126; --line:#2E333A; --txt:#F2EFE9; --muted:#B4B5B3; --accent:#7FA9C6; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--txt); font:400 16px/1.7 Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+    h1,h2,h3,p,ol,ul,figure,blockquote { margin:0; padding:0; }
+    h1,h2,h3 { font-family:'Playfair Display',Georgia,serif; font-weight:600; line-height:1.15; }
+    h1 { font-size:clamp(2.1rem,5vw,3.4rem); margin-bottom:20px; }
+    h2 { font-size:clamp(1.6rem,3.4vw,2.3rem); margin-bottom:32px; }
+    h3 { font-size:1.25rem; margin-bottom:8px; }
+    a { color:inherit; }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+    header { border-bottom:1px solid var(--line); }
+    header .wrap { display:flex; align-items:center; justify-content:space-between; height:68px; }
+    header img { height:46px; width:auto; display:block; }
+    .btn { display:inline-block; border:0; border-radius:4px; background:var(--txt); color:#17191C; font:600 15px/1.2 Inter,system-ui,sans-serif; padding:16px 26px; text-decoration:none; cursor:pointer; }
+    .btn:hover { background:#fff; }
+    .btn:disabled { opacity:.6; cursor:default; }
+    header .btn { padding:11px 18px; font-size:14px; }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .hero { padding:56px 0 72px; }
+    .grid { display:grid; gap:48px; }
+    .lead { color:var(--muted); font-size:1.1rem; max-width:32em; margin-bottom:28px; }
+    .ticks { list-style:none; display:grid; gap:12px; }
+    .ticks li { padding-left:28px; position:relative; }
+    .ticks li::before { content:'✓'; position:absolute; left:0; color:var(--accent); font-weight:600; }
+    section.band { border-top:1px solid var(--line); padding:72px 0; }
+    .steps { list-style:none; display:grid; gap:32px; counter-reset:s; }
+    .steps li { counter-increment:s; }
+    .steps li::before { content:counter(s); display:block; font:600 1.6rem 'Playfair Display',Georgia,serif; color:var(--accent); margin-bottom:8px; }
+    .steps p, .faq p, figcaption { color:var(--muted); }
+    blockquote { font:italic 400 clamp(1.2rem,2.6vw,1.6rem)/1.5 'Playfair Display',Georgia,serif; max-width:34em; margin-bottom:22px; }
+    figcaption { display:flex; align-items:center; gap:12px; font-size:15px; }
+    figcaption img { width:40px; height:40px; border-radius:50%; object-fit:cover; }
+    .faq { display:grid; gap:28px; }
+    form { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:28px; display:grid; gap:16px; }
+    form h2 { font-size:1.5rem; margin:0; }
+    label { display:block; font-size:14px; font-weight:500; margin-bottom:6px; }
+    input,select { width:100%; background:var(--bg); color:var(--txt); border:1px solid #4A505A; border-radius:4px; font:400 16px/1.3 Inter,system-ui,sans-serif; padding:12px 14px; height:48px; }
+    input::placeholder { color:#8B8E92; }
+    .err { border-color:#E58A83; }
+    .two { display:grid; gap:16px; }
+    .note { color:var(--muted); font-size:13px; }
+    #error { color:#F0A29C; font-size:14px; }
+    #done { background:var(--card); border:1px solid var(--accent); border-radius:10px; padding:28px; }
+    [hidden] { display:none !important; }
+    footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:14px; }
+    footer .wrap { display:flex; flex-wrap:wrap; gap:12px 28px; }
+    #cookie-banner { display:none; position:fixed; inset:auto 0 0 0; z-index:9; background:var(--bg); border-top:1px solid var(--line); padding:16px 0; font-size:14px; }
+    #cookie-banner .wrap { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+    #cookie-banner p { flex:1 1 320px; color:var(--muted); }
+    #cookie-banner button { border-radius:4px; border:1px solid var(--txt); background:transparent; color:var(--txt); font:500 14px Inter,system-ui,sans-serif; padding:10px 18px; cursor:pointer; margin-right:8px; }
+    @media (min-width:640px) { .two { grid-template-columns:1fr 1fr; } }
+    @media (min-width:900px) {
+      .hero { padding:80px 0 96px; }
+      .hero .grid { grid-template-columns:1.1fr .9fr; align-items:start; gap:64px; }
+      .steps, .faq { grid-template-columns:repeat(3,1fr); gap:40px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="/it.html" aria-label="Quota Hub, pagina iniziale"><img src="/logo.png" alt="Quota Hub"></a>
+    <a href="#prenota" class="btn">Richiedi una call</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap grid">
+      <div>
+        <h1>Formazione vendite per il tuo team commerciale</h1>
+        <p class="lead">Valutiamo le competenze dei tuoi venditori, poi li alleniamo sulle trattative che affrontano ogni giorno. Per startup e PMI.</p>
+        <ul class="ticks">
+          <li>Percorso costruito sul tuo mercato e sul tuo team</li>
+          <li>Role-play e affiancamento sulle trattative in corso</li>
+          <li>Prima call gratuita di 30 minuti, senza impegno</li>
+        </ul>
+      </div>
+
+      <div id="prenota">
+        <form id="form" novalidate>
+          <h2>Richiedi una call gratuita</h2>
+          <div>
+            <label for="name">Nome e cognome</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="email">Email di lavoro</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="two">
+            <div>
+              <label for="company">Azienda</label>
+              <input id="company" name="company" autocomplete="organization" required>
+            </div>
+            <div>
+              <label for="team">Persone nelle vendite</label>
+              <select id="team" name="team">
+                <option>1-2</option><option>3-10</option><option>Più di 10</option><option>Nessuna per ora</option>
+              </select>
+            </div>
+          </div>
+          <div class="two">
+            <div>
+              <label for="day">Giorno preferito</label>
+              <select id="day" name="day"><option>Il prima possibile</option></select>
+            </div>
+            <div>
+              <label for="slot">Fascia oraria</label>
+              <select id="slot" name="slot"><option>Mattina (9-13)</option><option>Pomeriggio (14-18)</option></select>
+            </div>
+          </div>
+          <p id="error" role="alert" hidden></p>
+          <button class="btn" id="send" type="submit">Invia la richiesta</button>
+          <p class="note">Ti confermiamo l'orario via email entro 24 ore. Inviando accetti la nostra <a href="/privacy.html">Privacy Policy</a>.</p>
+        </form>
+        <div id="done" role="status" tabindex="-1" hidden>
+          <h3>Richiesta ricevuta</h3>
+          <p>Ti confermiamo l'orario della call via email entro 24 ore.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Come funziona</h2>
+      <ol class="steps">
+        <li><h3>Valutazione</h3><p>Analizziamo il processo di vendita e le competenze del team. Capiamo dove si perdono le trattative.</p></li>
+        <li><h3>Formazione pratica</h3><p>Lavoriamo con role-play e casi presi dal tuo lavoro: scoperta dei bisogni, obiezioni, chiusura.</p></li>
+        <li><h3>Affiancamento</h3><p>Seguiamo i venditori sulle trattative reali, fino a quando il team è autonomo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <figure>
+        <blockquote>"Pratica, professionale e immediatamente applicabile. Il supporto ci ha aiutato a migliorare la gestione dei clienti e l'organizzazione del team."</blockquote>
+        <figcaption><img src="/logos/client-mica.jpeg" alt=""> <span>Ristorante MiCa, Catania. Formazione su vendita e customer experience.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Domande frequenti</h2>
+      <div class="faq">
+        <div><h3>Per chi è?</h3><p>Per aziende che hanno un team di vendita o lo stanno creando. Lavoriamo con startup e PMI.</p></div>
+        <div><h3>Quanto dura?</h3><p>Il coaching si svolge in cicli di 3 mesi, con possibilità di proseguire. Non chiediamo vincoli a lungo termine.</p></div>
+        <div><h3>Chi segue il team?</h3><p>Giordano Ronchetti, fondatore di Quota Hub, con oltre dieci anni di esperienza nella direzione commerciale in Europa.</p></div>
+      </div>
+      <p style="margin-top:44px"><a href="#prenota" class="btn">Richiedi una call gratuita</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Quota Hub</span><a href="mailto:info@quotahub.it">info@quotahub.it</a><a href="/privacy.html">Privacy Policy</a></div>
+</footer>
+
+<div id="cookie-banner" role="region" aria-label="Cookie">
+  <div class="wrap">
+    <p>Usiamo i cookie per misurare le visite e i risultati degli annunci, solo con il tuo consenso. <a href="/privacy.html">Privacy Policy</a></p>
+    <div><button type="button" onclick="cookieChoice(false)">Rifiuta</button><button type="button" onclick="cookieChoice(true)">Accetta</button></div>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIksQ6ROR8ZC5XLOLm_RcBDFv1tCwNaVUI03lLtsyml6iBxXaoGEUQ8NN1-L-SjNaF8Q/exec";
+  const $ = id => document.getElementById(id);
+
+  /* I prossimi 6 giorni lavorativi */
+  for (let d = new Date(), n = 0; n < 6;) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() % 6 === 0) continue;
+    $('day').add(new Option(d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })));
+    n++;
+  }
+
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const val = id => $(id).value.trim();
+    const bad = ['name', 'email', 'company'].filter(id => !val(id) || (id === 'email' && !$(id).checkValidity()));
+    ['name', 'email', 'company'].forEach(id => {
+      $(id).classList.toggle('err', bad.includes(id));
+      $(id).setAttribute('aria-invalid', bad.includes(id));
+    });
+    $('error').hidden = !bad.length;
+    if (bad.length) {
+      $('error').textContent = 'Controlla nome, email e azienda.';
+      $(bad[0]).focus();
+      return;
+    }
+    $('send').disabled = true;
+    $('send').textContent = 'Invio in corso…';
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify({
+        name: val('name'), email: val('email'), company: val('company'),
+        message: QH.withOrigin('Formazione vendite. Call richiesta: ' + val('day') + ', ' + val('slot') + '. Persone nelle vendite: ' + val('team') + '.')
+      })
+    }).then(() => {
+      $('form').hidden = true;
+      $('done').hidden = false;
+      $('done').focus();
+      QH.conversion();
+    }).catch(() => {
+      $('error').textContent = 'Invio non riuscito. Riprova o scrivi a info@quotahub.it.';
+      $('error').hidden = false;
+      $('send').disabled = false;
+      $('send').textContent = 'Invia la richiesta';
+    });
+  });
+</script>
+</body>
+</html>

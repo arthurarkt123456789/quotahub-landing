@@ -13,24 +13,13 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <script>
     if (location.protocol === 'http:') location.replace('https:' + location.href.slice(5));
-    if (location.pathname === '/index.html') history.replaceState(null, '', '/');
+    if (location.pathname === '/index.html') history.replaceState(null, '', '/' + location.search + location.hash);
   </script>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <!-- Google Analytics (Consent Mode) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKXKBHGNNS"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      analytics_storage: 'denied',
-      ad_storage: 'denied',
-      wait_for_update: 500
-    });
-    gtag('js', new Date());
-    gtag('config', 'G-XKXKBHGNNS');
-    gtag('config', 'AW-17452501333');
-  </script>
+  <!-- Anciennes annonces en italien : /#contatti -->
+  <script>if (location.hash === '#contatti') location.replace('/it.html' + location.search + '#contact');</script>
+  <script src="/tracking.js"></script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1190,7 +1179,7 @@
 
           <p class="text-xs text-center" style="color:#9EA0A0;line-height:1.6;">
             By submitting you agree to our
-            <a href="#" class="underline hover:text-accent transition-colors" style="color:#9EA0A0;">Privacy Policy</a>.
+            <a href="/privacy.html" class="underline hover:text-accent transition-colors" style="color:#9EA0A0;">Privacy Policy</a>.
             We never share your data.
           </p>
 
@@ -1252,7 +1241,7 @@
          style="border-top:1px solid #262A2F;">
       <p class="text-xs" style="color:#9EA0A0;">&copy; 2025 Quota Hub. All rights reserved.</p>
       <div class="flex gap-5">
-        <a href="#" class="text-xs text-d-muted hover:text-accent transition-colors">Privacy Policy</a>
+        <a href="/privacy.html" class="text-xs text-d-muted hover:text-accent transition-colors">Privacy Policy</a>
         <a href="#" class="text-xs text-d-muted hover:text-accent transition-colors">Terms</a>
       </div>
     </div>
@@ -1348,7 +1337,7 @@
       name:    document.getElementById('f-name').value.trim(),
       email:   document.getElementById('f-email').value.trim(),
       company: document.getElementById('f-company').value.trim(),
-      message: document.getElementById('f-message').value.trim(),
+      message: QH.withOrigin(document.getElementById('f-message').value.trim()),
     };
     fetch(SCRIPT_URL, {
       method: 'POST',
@@ -1359,13 +1348,7 @@
       form.querySelectorAll('input, textarea').forEach(el => el.value = '');
       btn.style.display = 'none';
       success.classList.remove('hidden');
-      if (typeof gtag === 'function') {
-        gtag('event', 'conversion', {
-          'send_to': 'AW-17452501333/r9dgCIW6_OgcENWSgIJB',
-          'value': 1.0,
-          'currency': 'EUR'
-        });
-      }
+      QH.conversion();
     })
     .catch(() => {
       btn.textContent = 'Try again';
@@ -1392,26 +1375,6 @@
   </div>
 </div>
 
-<script>
-  (function() {
-    if (!localStorage.getItem('cookie_consent')) {
-      document.getElementById('cookie-banner').style.display = 'block';
-    }
-  })();
-
-  function cookieChoice(accepted) {
-    localStorage.setItem('cookie_consent', accepted ? 'accepted' : 'rejected');
-    document.getElementById('cookie-banner').style.display = 'none';
-    gtag('consent', 'update', {
-      analytics_storage: accepted ? 'granted' : 'denied',
-      ad_storage: accepted ? 'granted' : 'denied'
-    });
-  }
-
-  if (localStorage.getItem('cookie_consent') === 'accepted') {
-    gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted' });
-  }
-</script>
 
 </body>
 </html>
